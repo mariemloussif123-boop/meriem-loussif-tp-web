@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dar Zitouna – Restaurant tunisien à Tunis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#accueil">Dar Zitouna</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul class="nav__list">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#reservation">Réservation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <h1>Dar Zitouna</h1>
+      <p>La cuisine tunisienne de nos grands-mères, au cœur de Tunis.</p>
+      <a class="button" href="#reservation">Réserver une table</a>
+    </section>
+
+    <section class="section" id="carte">
+      <h2>La carte</h2>
+      <p class="section__intro">Des recettes traditionnelles, préparées chaque jour avec des produits frais.</p>
+      <div class="filters" role="group" aria-label="Filtrer la carte">
+        <button type="button" class="filter filter--active" data-filter="tous" aria-pressed="true">Tout</button>
+        <button type="button" class="filter" data-filter="entrees" aria-pressed="false">Entrées</button>
+        <button type="button" class="filter" data-filter="plats" aria-pressed="false">Plats</button>
+        <button type="button" class="filter" data-filter="desserts" aria-pressed="false">Desserts</button>
+        <button type="button" class="filter" data-filter="boissons" aria-pressed="false">Boissons</button>
+      </div>
+      <div class="dishes">
+        <article class="dish" data-category="entrees">
+          <img src="images/brik.jpg" alt="Brik à l'œuf doré avec une tranche de citron" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Entrée</p>
+            <h3>Brik à l'œuf</h3>
+            <p>Feuille de malsouka croustillante, œuf coulant, thon, câpres et persil.</p>
+            <p class="dish__price">6 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="entrees">
+          <img src="images/mechouia.jpg" alt="Salade méchouia de poivrons et tomates grillés" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Entrée</p>
+            <h3>Salade méchouia</h3>
+            <p>Poivrons et tomates grillés au feu de bois, huile d'olive, thon et œuf dur.</p>
+            <span class="tag">Piquant</span>
+            <p class="dish__price">9 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="entrees">
+          <img src="images/lablabi.jpg" alt="Bol de lablabi, soupe de pois chiches à l'œuf" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Entrée</p>
+            <h3>Lablabi</h3>
+            <p>Soupe de pois chiches au cumin, ail et harissa, servie avec œuf poché et pain.</p>
+            <span class="tag">Végétarien</span>
+            <p class="dish__price">8 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="plats">
+          <img src="images/couscous.jpg" alt="Assiette de couscous à l'agneau et aux légumes" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Plat</p>
+            <h3>Couscous à l'agneau</h3>
+            <p>Semoule fine roulée à la main, agneau fondant, légumes de saison et pois chiches.</p>
+            <span class="tag">Spécialité</span>
+            <p class="dish__price">22 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="plats">
+          <img src="images/agneau.jpg" alt="Brochettes d'agneau grillées avec tomate" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Plat</p>
+            <h3>Brochettes d'agneau</h3>
+            <p>Agneau mariné et grillé au charbon, salade mechouia et pain tabouna.</p>
+            <p class="dish__price">28 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="plats">
+          <img src="images/poisson.jpg" alt="Dorade grillée avec citron" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Plat</p>
+            <h3>Dorade grillée</h3>
+            <p>Dorade fraîche du jour grillée, citron, sauce chermoula et riz aux herbes.</p>
+            <span class="tag">Du jour</span>
+            <p class="dish__price">32 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="plats">
+          <img src="images/tajine.jpg" alt="Tajine tunisien doré aux poivrons rouges" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Plat</p>
+            <h3>Tajine tunisien</h3>
+            <p>Gratin de poulet, œufs, fromage, persil et poivrons rouges.</p>
+            <p class="dish__price">16 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="desserts">
+          <img src="images/makroudh.jpg" alt="Makroudh, pâtisserie tunisienne aux dattes" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Dessert</p>
+            <h3>Makroudh</h3>
+            <p>Gâteau de semoule fourré aux dattes, frit et trempé dans le miel.</p>
+            <span class="tag">Végétarien</span>
+            <p class="dish__price">5 DT</p>
+          </div>
+        </article>
+        <article class="dish" data-category="boissons">
+          <img src="images/the.jpg" alt="Verre de thé à la menthe avec pignons" width="600" height="450" loading="lazy">
+          <div class="dish__body">
+            <p class="dish__category">Boisson</p>
+            <h3>Thé à la menthe et pignons</h3>
+            <p>Thé vert à la menthe fraîche, servi avec des pignons de pin.</p>
+            <span class="tag">Végétarien</span>
+            <p class="dish__price">4 DT</p>
+          </div>
+        </article>
+      </div>
+      <p class="formula"><strong>Formule midi (du lundi au vendredi) : 25 DT</strong> – une entrée, un plat et un dessert au choix.</p>
+    </section>
+
+    <section class="section section--alt" id="apropos">
+      <h2>À propos</h2>
+      <p>Dar Zitouna est né en 2015 de l'envie de partager la cuisine familiale tunisienne. Notre équipe cuisine à la main, avec de l'huile d'olive de la région et des épices du souk.</p>
+      <p>Dans une salle chaleureuse ou sur notre terrasse, venez goûter des plats qui racontent notre histoire.</p>
+    </section>
+
+    <section class="section" id="reservation">
+      <h2>Réservation</h2>
+      <form class="form" id="reservation-form" novalidate>
+        <div class="form__group">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" name="nom" autocomplete="name">
+          <p class="form__error" id="nom-error" role="alert"></p>
+        </div>
+        <div class="form__group">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date">
+          <p class="form__error" id="date-error" role="alert"></p>
+        </div>
+        <div class="form__group">
+          <label for="personnes">Nombre de personnes (1 à 20)</label>
+          <input type="number" id="personnes" name="personnes" min="1" max="20">
+          <p class="form__error" id="personnes-error" role="alert"></p>
+        </div>
+        <button type="submit" class="button">Réserver</button>
+        <p class="form__success" id="form-success" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section>
+      <h2>Horaires</h2>
+      <p>Lundi – Vendredi : 12h – 15h et 19h – 23h</p>
+      <p>Samedi – Dimanche : 12h – 23h30</p>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>12 rue de la Médina, Tunis</p>
+      <p>Tél : +216 71 000 000</p>
+      <p>contact@darzitouna.example</p>
+    </section>
+    <p class="site-footer__copy">TP Programmation Web – ESEN</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
