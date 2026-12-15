@@ -1,0 +1,141 @@
+/* ---------- Variables (thème clair) ---------- */
+:root {
+  --bg: #f7f5ef;
+  --surface: #ffffff;
+  --alt: #ece8dc;
+  --ink: #1f2a2b;
+  --muted: #4d5c5d;
+  --accent: #1f6368;
+  --accent-ink: #ffffff;
+  --border: #cfc9b8;
+  --error: #b3261e;
+  --success: #1d6b3a;
+  --radius: 0.75rem;
+}
+
+/* Thème sombre */
+:root[data-theme="dark"] {
+  --bg: #121819;
+  --surface: #1b2425;
+  --alt: #172021;
+  --ink: #e8efef;
+  --muted: #a9b9ba;
+  --accent: #5cc2c8;
+  --accent-ink: #0c1415;
+  --border: #35484a;
+  --error: #ff8a80;
+  --success: #7fd69a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 0.5rem; }
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- En-tête ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-family: Georgia, serif; font-weight: bold; font-size: 1.2rem; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.nav a { color: var(--ink); text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-bottom-color: var(--accent); }
+
+.theme-toggle, .button {
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.theme-toggle:hover, .button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+/* ---------- Présentation (Flexbox) ---------- */
+.hero { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; max-width: 60rem; margin: 0 auto; padding: 3rem 1rem; text-align: center; }
+.hero__photo { width: 11rem; height: 11rem; object-fit: cover; border-radius: 50%; border: 5px solid var(--accent); }
+.hero h1 { font-size: clamp(2rem, 7vw, 3rem); }
+.hero__role { font-weight: bold; color: var(--accent); }
+
+/* ---------- Sections ---------- */
+.section { max-width: 60rem; margin: 0 auto; padding: 3rem 1rem; }
+.section--alt { max-width: none; background: var(--alt); }
+.section--alt > * { max-width: 60rem; margin-left: auto; margin-right: auto; }
+.section h2 { font-size: 1.8rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 0.3rem; margin-bottom: 1.2rem; }
+
+/* Frise formation / expériences */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.2rem; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; margin-bottom: 1.5rem; padding-left: 1rem; }
+.timeline li::before { content: ""; position: absolute; left: -1.85rem; top: 0.4rem; width: 0.8rem; height: 0.8rem; background: var(--accent); border-radius: 50%; }
+.timeline h3 { font-size: 1.15rem; margin-bottom: 0.1rem; }
+.timeline p { margin: 0.2rem 0; }
+.timeline__meta { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Compétences ---------- */
+.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.skill { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; }
+.skill__name { font-weight: bold; }
+.skill__track { grid-column: 1 / -1; grid-row: 2; height: 0.8rem; background: var(--alt); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.skill__bar { width: 0; height: 100%; background: var(--accent); border-radius: 999px; transition: width 1.2s ease-out; }
+.skill__value { color: var(--muted); }
+
+/* ---------- Projets (Grid) ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; }
+.card { padding: 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: transform 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
+.card h3 { font-size: 1.15rem; }
+
+/* ---------- Formulaire ---------- */
+.form { max-width: 32rem; }
+.form__group { margin-bottom: 1rem; }
+.form label { display: block; margin-bottom: 0.3rem; font-weight: bold; }
+.form input, .form textarea { width: 100%; padding: 0.7rem; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--border); border-radius: 0.4rem; }
+.form input:focus, .form textarea:focus { border-color: var(--accent); }
+.form .invalid { border-color: var(--error); }
+.form__error { min-height: 1.2rem; margin: 0.25rem 0 0; color: var(--error); font-size: 0.9rem; }
+.form__success { margin-top: 1rem; font-weight: bold; color: var(--success); }
+
+/* ---------- Pied de page et bouton retour ---------- */
+.site-footer { padding: 1.5rem 1rem; text-align: center; background: var(--surface); border-top: 1px solid var(--border); color: var(--muted); }
+.site-footer p { margin: 0.2rem 0; }
+.to-top { position: fixed; right: 1rem; bottom: 1rem; width: 3rem; height: 3rem; font-size: 1.4rem; color: var(--accent-ink); background: var(--accent); border: none; border-radius: 50%; cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+.to-top[hidden] { display: none; }
+
+/* ---------- Grand écran ---------- */
+@media (min-width: 700px) {
+  .hero { flex-direction: row; text-align: left; gap: 3rem; }
+  .hero__photo { width: 14rem; height: 14rem; flex: 0 0 auto; }
+  .skill { grid-template-columns: 12rem 1fr 3.5rem; align-items: center; }
+  .skill__track { grid-column: 2; grid-row: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
