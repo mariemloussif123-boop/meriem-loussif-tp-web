@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meriem Loussif – CV / Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#accueil">M. Loussif</a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav">
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Mode sombre</button>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <img class="hero__photo" src="images/photo.jpg" alt="Portrait de Meriem Loussif" width="300" height="300">
+      <div class="hero__text">
+        <h1>Meriem Loussif</h1>
+        <p class="hero__role">Étudiante en L2 Business Intelligence – ESEN La Manouba</p>
+        <p>Passionnée par les données et le développement web, je cherche un stage pour mettre en pratique mes connaissances et apprendre auprès de professionnels.</p>
+        <a class="button" href="#contact">Me contacter</a>
+      </div>
+    </section>
+
+    <section class="section" id="formation">
+      <h2>Formation</h2>
+      <ul class="timeline">
+        <li>
+          <h3>Licence en Business Intelligence (L2)</h3>
+          <p class="timeline__meta">École Supérieure de l'Économie Numérique, La Manouba – 2025 à aujourd'hui</p>
+        </li>
+        <li>
+          <h3>Baccalauréat</h3>
+          <p class="timeline__meta">Lycée – 2025</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section section--alt" id="experiences">
+      <h2>Expériences et stages</h2>
+      <ul class="timeline">
+        <li>
+          <h3>Stage d'observation</h3>
+          <p class="timeline__meta">Entreprise à compléter – été 2026</p>
+          <p>Découverte du travail en équipe et prise en main d'outils de bureautique.</p>
+        </li>
+        <li>
+          <h3>Projets universitaires</h3>
+          <p class="timeline__meta">ESEN – 2026</p>
+          <p>Réalisation de mini-projets web en HTML, CSS et JavaScript.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="competences">
+      <h2>Compétences</h2>
+      <ul class="skills">
+        <li class="skill">
+          <span class="skill__name">HTML / CSS</span>
+          <div class="skill__track"><div class="skill__bar" data-level="80"></div></div>
+          <span class="skill__value">80 %</span>
+        </li>
+        <li class="skill">
+          <span class="skill__name">JavaScript</span>
+          <div class="skill__track"><div class="skill__bar" data-level="65"></div></div>
+          <span class="skill__value">65 %</span>
+        </li>
+        <li class="skill">
+          <span class="skill__name">Excel / Bureautique</span>
+          <div class="skill__track"><div class="skill__bar" data-level="85"></div></div>
+          <span class="skill__value">85 %</span>
+        </li>
+        <li class="skill">
+          <span class="skill__name">Bases de données SQL</span>
+          <div class="skill__track"><div class="skill__bar" data-level="60"></div></div>
+          <span class="skill__value">60 %</span>
+        </li>
+        <li class="skill">
+          <span class="skill__name">Français / Anglais</span>
+          <div class="skill__track"><div class="skill__bar" data-level="75"></div></div>
+          <span class="skill__value">75 %</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section section--alt" id="projets">
+      <h2>Projets</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Jeu Pierre – Feuille – Ciseaux</h3>
+          <p>Jeu contre l'ordinateur avec scores, historique et partie en 5 points.</p>
+          <a href="../pierre-feuille-ciseaux/index.html">Voir le projet</a>
+        </article>
+        <article class="card">
+          <h3>Site de restaurant</h3>
+          <p>Site vitrine responsive avec menu hamburger et formulaire de réservation.</p>
+          <a href="../restaurant/index.html">Voir le projet</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <p>Une question ou une proposition de stage ? Écrivez-moi.</p>
+      <form class="form" id="contact-form" novalidate>
+        <div class="form__group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name">
+          <p class="form__error" id="nom-error" role="alert"></p>
+        </div>
+        <div class="form__group">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <p class="form__error" id="email-error" role="alert"></p>
+        </div>
+        <div class="form__group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <p class="form__error" id="message-error" role="alert"></p>
+        </div>
+        <button type="submit" class="button">Envoyer</button>
+        <p class="form__success" id="form-success" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Meriem Loussif – L2 BI – ESEN La Manouba</p>
+    <p>TP Programmation Web</p>
+  </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Retour en haut de la page" hidden>↑</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
