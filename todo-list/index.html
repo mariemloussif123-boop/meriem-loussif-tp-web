@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Ma To-Do List</h1>
+    <p>Notez vos tâches, elles sont conservées après rechargement.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Gestion des tâches">
+      <form class="add-form" id="add-form" novalidate>
+        <label for="task-input">Nouvelle tâche</label>
+        <div class="add-form__row">
+          <input type="text" id="task-input" placeholder="Ex. : réviser le cours de JavaScript" autocomplete="off">
+          <button type="submit" class="button">Ajouter</button>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+
+      <div class="toolbar">
+        <p class="counter" id="counter" aria-live="polite">0 tâche restante</p>
+        <div class="filters" role="group" aria-label="Filtrer les tâches">
+          <button type="button" class="filter filter--active" data-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Actives</button>
+          <button type="button" class="filter" data-filter="done" aria-pressed="false">Terminées</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty" id="empty-message">Aucune tâche à afficher.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>TP Programmation Web – ESEN</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
