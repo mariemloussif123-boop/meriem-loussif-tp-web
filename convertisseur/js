@@ -1,0 +1,143 @@
+// ---------- Données de conversion ----------
+// Longueur, masse et devises : chaque unité a un facteur vers l'unité de base
+// (mètre, kilogramme, dinar tunisien). Les taux de change sont indicatifs.
+const CATEGORIES = {
+  longueur: {
+    label: "Longueur",
+    units: { m: ["Mètre (m)", 1], km: ["Kilomètre (km)", 1000], cm: ["Centimètre (cm)", 0.01], mm: ["Millimètre (mm)", 0.001], mi: ["Mile (mi)", 1609.344], ft: ["Pied (ft)", 0.3048] }
+  },
+  masse: {
+    label: "Masse",
+    units: { kg: ["Kilogramme (kg)", 1], g: ["Gramme (g)", 0.001], t: ["Tonne (t)", 1000], lb: ["Livre (lb)", 0.45359237], oz: ["Once (oz)", 0.028349523] }
+  },
+  temperature: {
+    label: "Température",
+    units: { c: ["Celsius (°C)"], f: ["Fahrenheit (°F)"], k: ["Kelvin (K)"] }
+  },
+  devises: {
+    label: "Devises",
+    units: { TND: ["Dinar tunisien (TND)", 1], EUR: ["Euro (EUR)", 3.4], USD: ["Dollar US (USD)", 3.1], GBP: ["Livre sterling (GBP)", 4.0] },
+    note: "Taux indicatifs, modifiables dans l'objet CATEGORIES du fichier script.js."
+  }
+};
+
+// ---------- Éléments du DOM ----------
+const categorySelect = document.getElementById("category");
+const valueInput = document.getElementById("value");
+const fromSelect = document.getElementById("from-unit");
+const toSelect = document.getElementById("to-unit");
+const swapButton = document.getElementById("swap");
+const resultEl = document.getElementById("result");
+const errorEl = document.getElementById("value-error");
+const noteEl = document.getElementById("note");
+
+// ---------- Fonctions de conversion ----------
+
+/** Convertit une température en passant par le Celsius. */
+function convertTemperature(value, from, to) {
+  let celsius = value;
+  if (from === "f") celsius = (value - 32) * 5 / 9;
+  if (from === "k") celsius = value - 273.15;
+  if (to === "f") return celsius * 9 / 5 + 32;
+  if (to === "k") return celsius + 273.15;
+  return celsius;
+}
+
+/** Convertit une valeur selon la catégorie choisie. */
+function convert(value, from, to, category) {
+  if (category === "temperature") return convertTemperature(value, from, to);
+  const units = CATEGORIES[category].units;
+  return value * units[from][1] / units[to][1];
+}
+
+/** Transforme le texte saisi en nombre (accepte la virgule). Retourne NaN si invalide. */
+function parseValue(text) {
+  const cleaned = text.trim().replace(",", ".");
+  if (cleaned === "" || !/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.test(cleaned)) return NaN;
+  return Number(cleaned);
+}
+
+/** Arrondit et formate le résultat (max. 6 décimales, séparateurs français). */
+function formatNumber(number) {
+  return number.toLocaleString("fr-FR", { maximumFractionDigits: 6 });
+}
+
+// ---------- Interface ----------
+
+/** Remplit un <select> avec les unités de la catégorie. */
+function fillUnits(select, units, selected) {
+  select.replaceChildren(...Object.entries(units).map(([key, data]) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = data[0];
+    option.selected = key === selected;
+    return option;
+  }));
+}
+
+/** Change de catégorie : recharge les unités et la note. */
+function loadCategory() {
+  const category = CATEGORIES[categorySelect.value];
+  const keys = Object.keys(category.units);
+  fillUnits(fromSelect, category.units, keys[0]);
+  fillUnits(toSelect, category.units, keys[1]);
+  noteEl.textContent = category.note || "";
+  update();
+}
+
+/** Recalcule et affiche le résultat (ou une erreur). */
+function update() {
+  const text = valueInput.value;
+
+  if (text.trim() === "") {
+    errorEl.textContent = "";
+    valueInput.classList.remove("invalid");
+    resultEl.textContent = "–";
+    return;
+  }
+
+  const value = parseValue(text);
+  if (Number.isNaN(value)) {
+    errorEl.textContent = "Veuillez saisir un nombre valide (ex. : 12,5).";
+    valueInput.classList.add("invalid");
+    resultEl.textContent = "–";
+    return;
+  }
+
+  errorEl.textContent = "";
+  valueInput.classList.remove("invalid");
+  const result = convert(value, fromSelect.value, toSelect.value, categorySelect.value);
+  resultEl.textContent = `${formatNumber(value)} ${unitSymbol(fromSelect)} = ${formatNumber(result)} ${unitSymbol(toSelect)}`;
+}
+
+/** Retourne le symbole d'une unité (le texte entre parenthèses de son libellé). */
+function unitSymbol(select) {
+  const label = select.options[select.selectedIndex].textContent;
+  const match = label.match(/\(([^)]+)\)/);
+  return match ? match[1] : label;
+}
+
+/** Inverse l'unité de départ et l'unité d'arrivée. */
+function swapUnits() {
+  const from = fromSelect.value;
+  fromSelect.value = toSelect.value;
+  toSelect.value = from;
+  update();
+}
+
+// ---------- Initialisation et événements ----------
+Object.entries(CATEGORIES).forEach(([key, data]) => {
+  const option = document.createElement("option");
+  option.value = key;
+  option.textContent = data.label;
+  categorySelect.append(option);
+});
+
+categorySelect.addEventListener("change", loadCategory);
+valueInput.addEventListener("input", update);
+fromSelect.addEventListener("change", update);
+toSelect.addEventListener("change", update);
+swapButton.addEventListener("click", swapUnits);
+document.getElementById("converter-form").addEventListener("submit", (event) => event.preventDefault());
+
+loadCategory();
